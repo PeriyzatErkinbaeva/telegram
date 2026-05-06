@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Style Interaktiv</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 400px;
+            height: 100px;
+        }
+
+        /* Dońalaq túymeler */
+        .main-btn {
+            width: 100px;
+            height: 100px;
+            background: #ffffff;
+            color: #1e3c72;
+            border-radius: 50%;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Jazıw ornı hám Jiberiw túymesi konteyneri */
+        .input-wrapper {
+            display: none; /* Basında jasırın */
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        input {
+            padding: 10px 15px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+            width: 200px;
+            font-size: 16px;
+        }
+
+        /* Jiberiw túymesi (Samolyot) */
+        .send-btn {
+            width: 45px;
+            height: 45px;
+            background: #0088cc;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            transition: 0.3s;
+            opacity: 0.3;
+            pointer-events: none; /* Durıs jazılmasa basılmaydı */
+        }
+
+        .send-btn.active {
+            opacity: 1;
+            pointer-events: auto;
+            box-shadow: 0 0 15px #0088cc;
+        }
+
+        /* Telegram ushıw animaciyası */
+        .fly-away {
+            animation: fly 0.8s forwards ease-in-out;
+        }
+
+        @keyframes fly {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(400px, -400px) scale(0); opacity: 0; }
+        }
+
+        .hidden { display: none; }
+        
+        .disabled {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="block1">
+        <button class="main-btn" onclick="startAction(1)">1-BAS</button>
+        
+        <div id="wrapper1" class="input-wrapper">
+            <input type="text" id="input1" placeholder="soz jazıń..." oninput="validate(1, 'hello')">
+            <button id="send1" class="send-btn" onclick="sendAction(1)">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="container disabled" id="block2">
+        <button class="main-btn" onclick="startAction(2)">2-BAS</button>
+        
+        <div id="wrapper2" class="input-wrapper">
+            <input type="text" id="input2" placeholder="soz jazıń..." oninput="validate(2, 'world')">
+            <button id="send2" class="send-btn" onclick="sendAction(2)">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 1. "Bas" túymesin basqanda onı joq etip, inputtı shıǵarıw
+        function startAction(num) {
+            const btn = document.querySelector(`#block${num} .main-btn`);
+            const wrapper = document.getElementById(`wrapper${num}`);
+            
+            btn.style.display = 'none';
+            wrapper.style.display = 'flex';
+        }
+
+        // 2. Jazılıp atırǵan sózdi tekseriw
+        function validate(num, word) {
+            const val = document.getElementById(`input${num}`).value.trim().toLowerCase();
+            const sendBtn = document.getElementById(`send${num}`);
+            
+            if (val === word) {
+                sendBtn.classList.add('active');
+            } else {
+                sendBtn.classList.remove('active');
+            }
+        }
+
+        // 3. Jiberiw túymesi basılǵanda ushıp ketiw
+        function sendAction(num) {
+            const wrapper = document.getElementById(`wrapper${num}`);
+            wrapper.classList.add('fly-away');
+
+            setTimeout(() => {
+                wrapper.style.display = 'none';
+                
+                // Eger 1-blok tawsılsa, 2-bloktı aktivlestiriw
+                if (num === 1) {
+                    document.getElementById('block2').classList.remove('disabled');
+                } else {
+                    alert("Hámme tapsırma orınlandı!");
+                }
+            }, 800);
+        }
+    </script>
+
+</body>
+</html>
